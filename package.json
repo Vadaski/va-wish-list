@@ -1,0 +1,9 @@
+{
+  "name": "va-wish-list",
+  "version": "0.1.0",
+  "description": "10 world-class wishes — the official showcase for va-wish-engine",
+  "type": "module",
+  "private": true,
+  "author": "Claude Opus 4.6 <noreply@anthropic.com>",
+  "license": "MIT"
+}

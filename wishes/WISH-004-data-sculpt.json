@@ -1,0 +1,45 @@
+{
+  "id": "WISH-004",
+  "objective": "构建 DataSculpt — 一个零配置数据可视化平台。拖拽任意 CSV/JSON/TSV 文件，自动检测数据类型和结构，立即生成出版级交互式可视化图表。支持自动推荐最佳图表类型、多视图联动、数据筛选、主题切换，以及一键导出为 SVG/PNG",
+  "acceptanceCriteria": [
+    "npm run build exits with code 0",
+    "npm run dev starts the application on localhost",
+    "smoke-test: Dragging a CSV file onto the drop zone parses it and shows a data preview table within 2 seconds",
+    "smoke-test: After file upload, at least 3 chart type recommendations appear based on detected data types",
+    "smoke-test: Clicking a recommended chart renders an interactive visualization with hover tooltips",
+    "smoke-test: Chart supports zoom, pan, and brush selection for filtering data ranges",
+    "Supports at least 8 chart types: bar, line, scatter, pie, heatmap, histogram, treemap, parallel coordinates",
+    "Auto-detects column types: numeric, categorical, temporal, geographic",
+    "Export button generates downloadable SVG and PNG files",
+    "Handles files up to 100MB with streaming parser (no browser freeze)",
+    "npm test passes all suites"
+  ],
+  "constraints": [
+    "TypeScript + React 19 + D3.js v7 for core visualization, Tailwind CSS v4 for UI",
+    "Papa Parse for CSV, streaming mode for large files",
+    "Must work entirely client-side — no server, no API calls",
+    "Build with Vite, deployable as static site",
+    "Chart rendering must be smooth at 60fps for up to 10,000 data points",
+    "Include 3 built-in sample datasets for demo (economic, weather, population)",
+    "Light and dark theme with publication-quality typography (Inter + JetBrains Mono)"
+  ],
+  "context": {
+    "codebaseRoot": ".",
+    "files": [],
+    "pitfalls": [
+      {
+        "id": "PIT-004",
+        "failureType": "acceptance",
+        "attempted": "Rendering 100k points directly in SVG",
+        "hypothesis": "SVG DOM nodes for large datasets cause jank; must use Canvas rendering for scatter/heatmap with >5000 points"
+      }
+    ]
+  },
+  "priority": "P1",
+  "timeout": 600000,
+  "metadata": {
+    "wishRaw": "零配置数据可视化平台，拖拽文件即生成出版级交互图表",
+    "category": "data-visualization",
+    "techStack": "React 19, D3.js v7, TypeScript, Papa Parse, Tailwind v4, Vite"
+  }
+}

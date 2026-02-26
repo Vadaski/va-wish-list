@@ -1,0 +1,44 @@
+{
+  "id": "WISH-003",
+  "objective": "构建 SonicType — 一个将打字速度测试与节奏游戏融合的 Web 应用。每次正确击键触发音符和粒子特效，连续正确输入形成 combo 链并改变背景节奏。支持多种模式：经典计时、节奏挑战、代码模式（输入真实代码片段）。包含实时 WPM/准确率统计和排行榜",
+  "acceptanceCriteria": [
+    "npm run build exits with code 0",
+    "npm run dev starts the game on localhost",
+    "smoke-test: Main menu renders within 2 seconds with at least 3 game mode buttons visible",
+    "smoke-test: Typing in classic mode shows real-time WPM counter, accuracy percentage, and visual character highlighting",
+    "smoke-test: Each correct keystroke produces an audible click sound via Web Audio API",
+    "smoke-test: Achieving 5+ consecutive correct characters triggers a visible combo counter with particle burst animation",
+    "smoke-test: Game over screen shows final WPM, accuracy, longest combo, and a 'Try Again' button",
+    "Code mode includes at least 10 real code snippets (TypeScript, Python, Rust) with syntax highlighting",
+    "Local leaderboard persists top 10 scores in localStorage",
+    "npm test passes all suites"
+  ],
+  "constraints": [
+    "TypeScript + React 19 + Tailwind CSS v4",
+    "Web Audio API for sound synthesis (no audio file assets needed)",
+    "Canvas or CSS-based particle effects for visual feedback",
+    "Must work without any backend — pure client-side SPA",
+    "Build with Vite, deployable as static site",
+    "Keyboard input must feel instant — zero perceptible latency between keypress and visual/audio feedback",
+    "Must be accessible: support for colorblind-friendly palette toggle"
+  ],
+  "context": {
+    "codebaseRoot": ".",
+    "files": [],
+    "pitfalls": [
+      {
+        "id": "PIT-003",
+        "failureType": "gate",
+        "attempted": "Using setTimeout for audio timing",
+        "hypothesis": "setTimeout has 4ms minimum delay and jitter; must use AudioContext scheduling for precise timing"
+      }
+    ]
+  },
+  "priority": "P1",
+  "timeout": 600000,
+  "metadata": {
+    "wishRaw": "打字速度测试 × 节奏游戏，音效反馈，combo 系统，代码模式",
+    "category": "interactive-game",
+    "techStack": "React 19, TypeScript, Web Audio API, Canvas, Tailwind v4, Vite"
+  }
+}

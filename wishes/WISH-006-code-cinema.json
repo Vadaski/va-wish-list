@@ -1,0 +1,46 @@
+{
+  "id": "WISH-006",
+  "objective": "构建 Code Cinema — 一个交互式算法可视化引擎。粘贴任意排序/搜索/图算法代码，自动生成逐步执行动画。支持变量状态追踪、调用栈可视化、时间复杂度实时标注、速度控制、断点。内置 20+ 经典算法的预设动画库。视觉效果要达到 3Blue1Brown (Manim) 级别的优雅",
+  "acceptanceCriteria": [
+    "npm run build exits with code 0",
+    "npm run dev starts the application on localhost",
+    "smoke-test: Algorithm gallery page shows at least 20 pre-built algorithm visualizations with thumbnails",
+    "smoke-test: Clicking 'Quick Sort' starts a bar chart visualization that animates the sorting process with compare/swap highlights",
+    "smoke-test: Play/pause/step-forward/step-backward controls work correctly during animation",
+    "smoke-test: Speed slider adjusts animation speed from 0.25x to 4x in real-time",
+    "smoke-test: Variable inspector panel shows current values of all tracked variables updating in sync with animation",
+    "Pre-built algorithms include: bubble sort, quick sort, merge sort, binary search, BFS, DFS, Dijkstra, A*, binary tree operations, hash table operations",
+    "Color scheme uses smooth gradients and transitions — no jarring color jumps",
+    "Code panel shows the algorithm source with current line highlighted in sync with visualization",
+    "npm test passes all suites"
+  ],
+  "constraints": [
+    "TypeScript + React 19 + Tailwind CSS v4",
+    "Canvas 2D for primary rendering (performant, pixel-perfect control)",
+    "Animation system must support easing functions (ease-in-out, spring) for smooth transitions",
+    "Must work entirely client-side",
+    "Build with Vite, deployable as static site",
+    "Algorithm definitions as declarative JSON + generator functions (yield at each visualization step)",
+    "Must support dark and light themes",
+    "Minimum 60fps during animations with up to 200 elements"
+  ],
+  "context": {
+    "codebaseRoot": ".",
+    "files": [],
+    "pitfalls": [
+      {
+        "id": "PIT-006",
+        "failureType": "acceptance",
+        "attempted": "Using DOM elements for each array bar in sorting visualization",
+        "hypothesis": "DOM reflow on 200+ elements causes jank; Canvas 2D with requestAnimationFrame is the only way to guarantee smooth 60fps animation"
+      }
+    ]
+  },
+  "priority": "P1",
+  "timeout": 600000,
+  "metadata": {
+    "wishRaw": "交互式算法可视化引擎，20+ 经典算法，Manim 级别视觉效果",
+    "category": "educational-tool",
+    "techStack": "React 19, TypeScript, Canvas 2D, Tailwind v4, Vite"
+  }
+}

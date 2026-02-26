@@ -1,0 +1,46 @@
+{
+  "id": "WISH-005",
+  "objective": "构建 Regex Realm — 一个游戏化正则表达式学习平台。30+ 关卡从基础到高级，每关是一个模式匹配谜题。包含实时可视化正则引擎（逐字符高亮匹配过程）、NFA/DFA 状态图动画、成就系统、关卡编辑器。让正则表达式学习变得像玩游戏一样上瘾",
+  "acceptanceCriteria": [
+    "npm run build exits with code 0",
+    "npm run dev starts the game on localhost",
+    "smoke-test: Landing page shows level map with at least 30 levels organized in 5 difficulty tiers",
+    "smoke-test: Clicking Level 1 shows a puzzle with target strings to match, input field for regex, and real-time match highlighting",
+    "smoke-test: Typing a regex pattern instantly highlights matching portions in the target text with animation",
+    "smoke-test: Submitting a correct regex triggers a success animation and unlocks the next level",
+    "smoke-test: Regex debugger panel shows step-by-step matching process with character-by-character animation",
+    "Levels cover: character classes, quantifiers, groups, lookahead/lookbehind, backreferences, unicode properties",
+    "Achievement system with at least 10 achievements (e.g., 'First Match', 'No Backtracking', 'One-liner Master')",
+    "Level editor allows users to create custom puzzles and share via URL hash",
+    "npm test passes all suites"
+  ],
+  "constraints": [
+    "TypeScript + React 19 + Tailwind CSS v4",
+    "Regex execution must use browser native RegExp — no custom regex engine",
+    "State diagram visualization using Canvas 2D (not SVG for performance)",
+    "All game state persisted in localStorage",
+    "Must work entirely client-side — no server required",
+    "Build with Vite, deployable as static site",
+    "Levels defined as JSON data, easy to extend",
+    "Must include a comprehensive regex cheat sheet accessible from any level"
+  ],
+  "context": {
+    "codebaseRoot": ".",
+    "files": [],
+    "pitfalls": [
+      {
+        "id": "PIT-005",
+        "failureType": "gate",
+        "attempted": "Implementing custom regex engine for step visualization",
+        "hypothesis": "Custom engine is massive scope and will have incompatibilities with native RegExp; better to use native RegExp for validation and simulate step-through visually"
+      }
+    ]
+  },
+  "priority": "P1",
+  "timeout": 600000,
+  "metadata": {
+    "wishRaw": "游戏化正则表达式学习平台，30+ 关卡，实时可视化引擎",
+    "category": "educational-game",
+    "techStack": "React 19, TypeScript, Canvas 2D, Tailwind v4, Vite"
+  }
+}

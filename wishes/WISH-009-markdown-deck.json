@@ -1,0 +1,50 @@
+{
+  "id": "WISH-009",
+  "objective": "构建 Markdown Deck — 一个将 Markdown 转化为惊艳演示幻灯片的工具。左侧编辑 Markdown，右侧实时预览幻灯片。支持代码语法高亮与逐行动画、Mermaid 图表、数学公式 (KaTeX)、Speaker Notes、演讲者模式（双屏）、键盘/遥控器翻页、多主题切换、导出 PDF。目标是成为 reveal.js 和 Slidev 的下一代替代品",
+  "acceptanceCriteria": [
+    "npm run build exits with code 0",
+    "npm run dev starts the application on localhost",
+    "smoke-test: Default sample presentation renders with at least 5 slides visible in slide navigator",
+    "smoke-test: Typing Markdown in the editor updates the slide preview in real-time within 100ms",
+    "smoke-test: Arrow keys navigate between slides with smooth transition animation",
+    "smoke-test: Code blocks render with syntax highlighting (at least JavaScript, Python, TypeScript supported)",
+    "smoke-test: Pressing 'P' opens presenter mode showing current slide, next slide preview, and speaker notes",
+    "Slide separator: --- (horizontal rule) splits content into separate slides",
+    "At least 5 built-in themes: minimal, corporate, hacker, academic, vibrant",
+    "Mermaid diagram blocks render as SVG diagrams within slides",
+    "KaTeX math blocks render inline and display math correctly",
+    "PDF export produces a multi-page PDF with one slide per page",
+    "Fullscreen presentation mode with F11 or presentation button",
+    "npm test passes all suites"
+  ],
+  "constraints": [
+    "TypeScript + React 19 + Tailwind CSS v4",
+    "marked or remark for Markdown parsing, Shiki for syntax highlighting",
+    "KaTeX for math rendering (not MathJax — lighter and faster)",
+    "Mermaid.js for diagram rendering",
+    "CSS-based slide transitions (no heavy animation library needed)",
+    "Must work entirely client-side — no server",
+    "Build with Vite, deployable as static site",
+    "Editor must use a proper code editor component (CodeMirror 6 or Monaco)",
+    "Presentation state shareable via URL hash (encoded Markdown)"
+  ],
+  "context": {
+    "codebaseRoot": ".",
+    "files": [],
+    "pitfalls": [
+      {
+        "id": "PIT-009",
+        "failureType": "gate",
+        "attempted": "Real-time Mermaid rendering on every keystroke",
+        "hypothesis": "Mermaid.js render is expensive (50-200ms); must debounce diagram re-renders and only update when diagram block content actually changes"
+      }
+    ]
+  },
+  "priority": "P1",
+  "timeout": 600000,
+  "metadata": {
+    "wishRaw": "Markdown → 惊艳幻灯片工具，代码高亮，Mermaid 图表，演讲者模式",
+    "category": "productivity-tool",
+    "techStack": "React 19, TypeScript, CodeMirror 6, KaTeX, Mermaid, Shiki, Tailwind v4, Vite"
+  }
+}

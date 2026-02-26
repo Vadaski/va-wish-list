@@ -1,0 +1,48 @@
+{
+  "id": "WISH-010",
+  "objective": "构建 FluxState — 一个可视化状态机设计器与代码生成器。通过拖拽创建状态节点和转换边，实时预览状态机行为，支持嵌套状态、并行区域、守卫条件、动作标注。一键生成 XState v5、TypeScript enum + switch、Zustand store 三种风格的生产级代码。包含模拟器可以实时触发事件观察状态转换动画",
+  "acceptanceCriteria": [
+    "npm run build exits with code 0",
+    "npm run dev starts the application on localhost",
+    "smoke-test: Canvas area allows creating state nodes by double-clicking and connecting them by dragging between nodes",
+    "smoke-test: Right-clicking a transition edge shows a context menu to add guard conditions and actions",
+    "smoke-test: Clicking 'Simulate' enters simulation mode where clicking events triggers animated state transitions",
+    "smoke-test: 'Generate Code' button opens a panel showing generated TypeScript code",
+    "Supports at least 3 code generation targets: XState v5 machine config, TypeScript enum + switch reducer, Zustand store with transitions",
+    "Generated XState code is valid and can be copy-pasted into an XState project",
+    "State nodes support: initial marker, final marker, nested child states",
+    "Transition edges support: event name, guard condition, action list labels",
+    "Import/export state machine as JSON (compatible with XState machine config format)",
+    "Undo/redo for all canvas operations",
+    "npm test passes all suites"
+  ],
+  "constraints": [
+    "TypeScript + React 19 + Tailwind CSS v4",
+    "Canvas rendering for the state machine diagram (react-flow or custom Canvas 2D)",
+    "Code generation must produce clean, idiomatic code (not template soup)",
+    "Must work entirely client-side — no server",
+    "Build with Vite, deployable as static site",
+    "Simulation mode must visually highlight the current state and animate transitions",
+    "Include 3 pre-built example machines: traffic light, auth flow, shopping cart checkout",
+    "All state machine data stored as a single serializable JSON object"
+  ],
+  "context": {
+    "codebaseRoot": ".",
+    "files": [],
+    "pitfalls": [
+      {
+        "id": "PIT-010",
+        "failureType": "gate",
+        "attempted": "Building custom graph layout algorithm",
+        "hypothesis": "Graph layout is a solved hard problem; use dagre or elkjs for automatic layout, allow manual position override"
+      }
+    ]
+  },
+  "priority": "P1",
+  "timeout": 600000,
+  "metadata": {
+    "wishRaw": "可视化状态机设计器，拖拽创建，实时模拟，生成 XState/TypeScript/Zustand 代码",
+    "category": "developer-tool",
+    "techStack": "React 19, TypeScript, reactflow or Canvas 2D, Tailwind v4, Vite"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "WISH-002",
+  "objective": "构建 Chronoscape — 一个交互式 3D Git 仓库历史可视化工具，将任意 Git 仓库的演化过程渲染为可导航的星空景观。每个 commit 是一颗星，branch 是星系臂，contributor 用不同颜色标识，文件变更量决定星的亮度。支持时间轴滑动、zoom in/out、点击 commit 查看详情",
+  "acceptanceCriteria": [
+    "npm run build exits with code 0",
+    "npm run dev starts a local server showing the 3D visualization",
+    "smoke-test: Inputting a Git repo URL (or using bundled demo data) renders a 3D star field within 5 seconds",
+    "smoke-test: Mouse drag rotates the 3D scene, scroll wheel zooms in/out smoothly at 60fps",
+    "smoke-test: Clicking a star (commit) shows a tooltip with commit hash, author, message, and changed files",
+    "smoke-test: Timeline slider at bottom scrubs through repository history, animating star appearances chronologically",
+    "Branch lines are rendered as curved paths connecting related commits with distinct colors per branch",
+    "Supports loading Git history from a JSON export format (no server-side git required for demo)",
+    "npm test passes all suites"
+  ],
+  "constraints": [
+    "TypeScript + React 19 + Three.js (via @react-three/fiber + @react-three/drei)",
+    "Must maintain 60fps with up to 5000 commits rendered",
+    "Include a pre-bundled demo dataset from a well-known open source repo (e.g., React or Vite)",
+    "Build with Vite, deployable as static site",
+    "Particle system for commits, instanced meshes for performance",
+    "Must include a CLI tool that exports any local git repo to the required JSON format: npx chronoscape export",
+    "Dark space theme with bloom post-processing effect"
+  ],
+  "context": {
+    "codebaseRoot": ".",
+    "files": [],
+    "pitfalls": [
+      {
+        "id": "PIT-002",
+        "failureType": "acceptance",
+        "attempted": "Rendering each commit as individual mesh",
+        "hypothesis": "Individual meshes will tank performance past 1000 commits; must use InstancedMesh or Points geometry"
+      }
+    ]
+  },
+  "priority": "P1",
+  "timeout": 600000,
+  "metadata": {
+    "wishRaw": "3D Git 仓库历史可视化，星空主题，交互式导航",
+    "category": "visualization",
+    "techStack": "React 19, Three.js, @react-three/fiber, TypeScript, Vite"
+  }
+}

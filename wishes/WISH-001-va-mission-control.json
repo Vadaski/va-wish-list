@@ -1,0 +1,42 @@
+{
+  "id": "WISH-001",
+  "objective": "构建 VA Mission Control — 一个实时可视化仪表盘 Web 应用，展示 va-wish-engine 从许愿到 TaskUnit 生成、agent 委派执行、quality gate 通过/失败的全流程动画。以 NASA 任务控制中心为视觉灵感，深色主题，实时数据流，状态机动画，让观者一眼就理解 AI 自主工程的全貌",
+  "acceptanceCriteria": [
+    "npm run build exits with code 0",
+    "npm run dev starts a local server on port 3000 showing the dashboard",
+    "smoke-test: Dashboard renders within 3 seconds showing at least 3 panels (Wish Pipeline, Agent Status, Quality Gates)",
+    "smoke-test: Clicking 'Demo Mode' button triggers a simulated wish-to-done animation sequence completing within 15 seconds",
+    "smoke-test: State machine visualization animates transitions between Backlog → In Progress → Review → Testing → Done",
+    "Real-time data panel shows streaming JSON with smooth scroll animation",
+    "Responsive layout works on 1920x1080, 1440x900, and 768x1024 viewports",
+    "npm test passes all suites"
+  ],
+  "constraints": [
+    "Pure TypeScript + React 19 + Tailwind CSS v4, no heavy UI frameworks",
+    "Use Framer Motion for animations, recharts or visx for data visualization",
+    "Must include a self-contained demo mode with simulated data (no external API dependency for demo)",
+    "Dark theme only, inspired by terminal/hacker aesthetic with accent colors for status",
+    "Build with Vite, deployable as static site",
+    "Zero runtime backend dependency — all demo data generated client-side",
+    "Must include WebSocket hook interface for future real va-wish-engine integration"
+  ],
+  "context": {
+    "codebaseRoot": ".",
+    "files": [],
+    "pitfalls": [
+      {
+        "id": "PIT-001",
+        "failureType": "gate",
+        "attempted": "Complex Three.js 3D visualizations for dashboard",
+        "hypothesis": "3D adds complexity without proportional value for a status dashboard; 2D with good animation is more readable and performant"
+      }
+    ]
+  },
+  "priority": "P0",
+  "timeout": 600000,
+  "metadata": {
+    "wishRaw": "构建 VA Mission Control 实时仪表盘，NASA 风格，展示 wish-engine 全流程",
+    "category": "meta-showcase",
+    "techStack": "React 19, TypeScript, Tailwind v4, Framer Motion, Vite"
+  }
+}

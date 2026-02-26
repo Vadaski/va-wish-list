@@ -1,0 +1,48 @@
+{
+  "id": "WISH-007",
+  "objective": "构建 Pixel Forge — 一个专业级浏览器像素艺术编辑器。支持多图层、洋葱皮动画预览、帧动画时间轴、完整绘图工具集（画笔/橡皮/填充/选区/渐变/抖动）、自定义调色板、无限撤销、导出 PNG/GIF/Sprite Sheet。界面要比 Aseprite 更现代，操作要比 Figma 更流畅",
+  "acceptanceCriteria": [
+    "npm run build exits with code 0",
+    "npm run dev starts the editor on localhost",
+    "smoke-test: Canvas renders a 64x64 pixel grid with visible grid lines at default zoom",
+    "smoke-test: Pencil tool draws colored pixels on click and drag with no input lag",
+    "smoke-test: Layer panel shows at least 'Background' layer, supports add/delete/reorder/visibility toggle",
+    "smoke-test: Undo (Ctrl+Z) and Redo (Ctrl+Shift+Z) work for at least 50 actions",
+    "smoke-test: Export button downloads a PNG file of the current canvas",
+    "Tool palette includes: pencil, eraser, fill bucket, rectangle select, eyedropper, line, rectangle, ellipse",
+    "Animation timeline supports adding frames, playing preview at adjustable FPS, onion skin toggle",
+    "GIF export produces an animated GIF from all frames",
+    "Sprite sheet export arranges all frames in a grid with configurable columns",
+    "Custom canvas sizes from 8x8 to 512x512",
+    "npm test passes all suites"
+  ],
+  "constraints": [
+    "TypeScript + React 19 + Tailwind CSS v4",
+    "Canvas 2D for pixel manipulation (not WebGL — pixel art needs exact pixel control)",
+    "No image processing libraries — implement pixel operations from scratch for minimal bundle",
+    "GIF encoding via gif.js or similar lightweight encoder",
+    "Must work entirely client-side — no server",
+    "Build with Vite, deployable as static site",
+    "Keyboard shortcuts for all tools (matching Aseprite conventions where applicable)",
+    "All project state saveable to / loadable from a JSON file (custom .pxl format)"
+  ],
+  "context": {
+    "codebaseRoot": ".",
+    "files": [],
+    "pitfalls": [
+      {
+        "id": "PIT-007",
+        "failureType": "gate",
+        "attempted": "Using React state for individual pixel updates",
+        "hypothesis": "React re-renders on pixel changes will be catastrophically slow; canvas must be imperatively drawn, React only for UI chrome"
+      }
+    ]
+  },
+  "priority": "P1",
+  "timeout": 600000,
+  "metadata": {
+    "wishRaw": "专业级浏览器像素艺术编辑器，多图层，帧动画，导出 GIF",
+    "category": "creative-tool",
+    "techStack": "React 19, TypeScript, Canvas 2D, Tailwind v4, Vite"
+  }
+}

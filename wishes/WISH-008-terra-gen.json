@@ -1,0 +1,47 @@
+{
+  "id": "WISH-008",
+  "objective": "构建 TerraGen — 一个实时程序化地形生成器。基于多层 Perlin/Simplex 噪声生成无限地形，WebGL 渲染带有水面反射、大气散射、昼夜循环。支持参数实时调节（海拔、湿度、温度 → 生物群系自动分配）、种子系统、第一/第三人称漫游、截图导出。目标是让人觉得在看一个 AAA 游戏的地形编辑器",
+  "acceptanceCriteria": [
+    "npm run build exits with code 0",
+    "npm run dev starts the application on localhost",
+    "smoke-test: 3D terrain renders within 3 seconds showing mountains, valleys, and water",
+    "smoke-test: Adjusting 'elevation' slider visually changes terrain height in real-time",
+    "smoke-test: Camera can orbit around terrain with mouse drag and zoom with scroll wheel at 60fps",
+    "smoke-test: Water surface has visible reflective/refractive shader effect",
+    "At least 5 biome types visually distinguishable: ocean, beach, grassland, forest, snow mountain",
+    "Seed input field: same seed always produces identical terrain",
+    "Day/night cycle toggle animates sun position and lighting changes",
+    "Screenshot button captures current viewport as PNG",
+    "First-person WASD navigation mode for terrain exploration",
+    "npm test passes all suites"
+  ],
+  "constraints": [
+    "TypeScript + Three.js (via @react-three/fiber) + React 19",
+    "Custom GLSL shaders for terrain coloring, water, and atmospheric effects",
+    "Simplex noise implementation in TypeScript (no heavy noise libraries)",
+    "Terrain mesh uses LOD (Level of Detail) — higher resolution near camera, lower far away",
+    "Must maintain 60fps on mid-range hardware (RTX 3060 / M1 equivalent)",
+    "Build with Vite, deployable as static site",
+    "No textures — all visual variety from procedural shaders and vertex colors",
+    "Chunk-based terrain generation for infinite world illusion"
+  ],
+  "context": {
+    "codebaseRoot": ".",
+    "files": [],
+    "pitfalls": [
+      {
+        "id": "PIT-008",
+        "failureType": "acceptance",
+        "attempted": "Single giant mesh for entire terrain",
+        "hypothesis": "Single mesh exceeds vertex buffer limits and prevents LOD; must use chunk-based approach with geometry merging per chunk"
+      }
+    ]
+  },
+  "priority": "P1",
+  "timeout": 600000,
+  "metadata": {
+    "wishRaw": "实时程序化地形生成器，WebGL 渲染，生物群系，昼夜循环",
+    "category": "graphics-demo",
+    "techStack": "React 19, Three.js, @react-three/fiber, GLSL, TypeScript, Vite"
+  }
+}
